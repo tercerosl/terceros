@@ -1,0 +1,655 @@
+/* ==========================================================================
+   RESET & VARIABLES CON ESTILO AZUL OSCURO Y CELESTE HIELO (ICE TECH)
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-main: #0A1128;       /* Azul marino muy oscuro y elegante profundo */
+    --bg-card: #101F42;       /* Azul noche para contrastar tarjetas */
+    --accent: #90E0EF;        /* Celeste Hielo brillante y tecnológico */
+    --accent-glow: rgba(144, 224, 239, 0.4);
+    --text-white: #F4F7F6;
+    --text-muted: #8FA0C4;    /* Gris azulado suave */
+    --wa-green: #25D366;      /* Verde oficial WhatsApp */
+    --font-heading: 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Arial', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN (BLUR EFECTO + FIJO)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(10, 17, 40, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(144, 224, 239, 0.1);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: var(--text-white);
+    position: relative;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.nav-wa {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    border-radius: 0px; 
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.nav-wa:hover {
+    background: var(--accent);
+    color: var(--bg-main);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* ==========================================================================
+   HERO SECTION CON EFECTOS CSS IMPACTANTES
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 80% 20%, rgba(144, 224, 239, 0.08) 0%, transparent 45%),
+                linear-gradient(135deg, #0A1128 0%, #001D4A 100%);
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(10, 17, 40, 0.9) 30%, transparent 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-subtitle {
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+/* EFECTO GLITCH CELESTE HIELO */
+.glitch-text {
+    position: relative;
+    color: var(--text-white);
+}
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-main);
+}
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #00b4d8;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #caf0f8;
+    clip: rect(85px, 450px, 140px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+.hero-description {
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* BOTÓN DE ACCIÓN DINÁMICO */
+.btn-main {
+    display: inline-flex;
+    align-items: center;
+    background: var(--text-white);
+    color: var(--bg-main);
+    text-decoration: none;
+    padding: 18px 35px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--text-white);
+}
+
+.btn-icon {
+    margin-left: 15px;
+    transition: transform 0.3s ease;
+}
+
+.btn-main:hover {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(144, 224, 239, 0.2);
+}
+
+.btn-main:hover .btn-icon {
+    transform: translateX(8px);
+}
+
+/* INDICADOR DE SCROLL ANIMADO */
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 10%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.hero-scroll-indicator span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+}
+.mouse-line {
+    width: 1px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+.mouse-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: var(--accent);
+    animation: scroll-drop 2s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   EFECTO MARQUEE TEXTO INFINITO (CELESTE)
+   ========================================================================== */
+.marquee-container {
+    background: var(--accent);
+    color: var(--bg-main);
+    padding: 15px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.marquee-content span {
+    padding-right: 50px;
+}
+
+/* ==========================================================================
+   SECCIÓN DE PRODUCTOS (GRID E INTERACTIVOS)
+   ========================================================================== */
+.products-section {
+    padding: 100px 5%;
+    background: var(--bg-main);
+}
+
+.section-header {
+    margin-bottom: 60px;
+    border-left: 5px solid var(--accent);
+    padding-left: 20px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.section-tagline {
+    color: var(--text-muted);
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+.grid-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.product-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(144, 224, 239, 0.05);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(144, 224, 239, 0.4);
+}
+
+.product-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    background: #0d1733;
+}
+
+/* Mockups visuales usando CSS Puro armonizados en Blues */
+.product-img-mock {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img-mock {
+    transform: scale(1.05);
+}
+
+.color-dark { background: linear-gradient(45deg, #070D1F, #132247); }
+.color-accent { background: linear-gradient(45deg, #002855, #004B23); }
+.color-light { background: linear-gradient(45deg, #1D2D44, #3E5C76); }
+
+.mock-shape-1 {
+    position: absolute; top: 20%; left: 20%; width: 60%; height: 60%;
+    background: rgba(10, 17, 40, 0.6); clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    border: 2px solid var(--accent);
+}
+.mock-shape-2 {
+    position: absolute; top: 15%; left: 25%; width: 50%; height: 70%;
+    background: rgba(10, 17, 40, 0.7); border-radius: 20px;
+    box-shadow: inset 0 0 30px rgba(144, 224, 239, 0.3);
+}
+.mock-shape-3 {
+    position: absolute; top: 25%; left: 15%; width: 70%; height: 50%;
+    background: rgba(255,255,255,0.03); transform: rotate(45deg);
+    border-left: 4px solid var(--accent);
+}
+
+.mock-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    z-index: 2;
+    text-transform: uppercase;
+    background: rgba(10, 17, 40, 0.5);
+    padding: 4px 8px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--accent);
+    color: var(--bg-main);
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    z-index: 3;
+}
+
+/* BOTÓN WHATSAPP REVELADO */
+.quick-wa-btn {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--wa-green);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 4;
+}
+
+.product-card:hover .quick-wa-btn {
+    transform: translateY(0);
+}
+
+.product-info {
+    padding: 25px;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-white);
+}
+
+.product-category {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   SECCIÓN FILOSOFÍA
+   ========================================================================== */
+.philosophy-section {
+    padding: 120px 10%;
+    background: linear-gradient(180deg, #101F42 0%, #0A1128 100%);
+    border-top: 1px solid rgba(144, 224, 239, 0.05);
+}
+
+.philosophy-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.phil-title {
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 5vw, 50px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.phil-text {
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 50px;
+}
+
+.phil-features {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.feature-item h4 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    color: var(--accent);
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(144, 224, 239, 0.2);
+}
+
+.feature-item p {
+    color: var(--text-white);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   SECCIÓN LOOKBOOK / GALERÍA
+   ========================================================================== */
+.gallery-section {
+    padding: 80px 5%;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-header h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.gallery-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.gallery-item {
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.item-large {
+    grid-column: span 2;
+    height: 450px;
+}
+
+.gallery-mock {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    letter-spacing: 5px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+    transition: all 0.5s ease;
+}
+
+.bg-g1 { background: #0F1B38; border-left: 3px solid var(--accent); }
+.bg-g2 { background: #16264F; }
+.bg-g3 { background: #0B142B; }
+
+.gallery-item:hover .gallery-mock {
+    color: var(--accent);
+    transform: scale(1.02);
+    background: #1B2E5C;
+    text-shadow: 0 0 10px rgba(144, 224, 239, 0.4);
+}
+
+/* ==========================================================================
+   FOOTER CON BOTÓN GRANDE WHATSAPP LLAMATIVO
+   ========================================================================== */
+.footer {
+    background: #030712;
+    padding: 100px 5% 40px 5%;
+    border-top: 1px solid rgba(144, 224, 239, 0.1);
+    text-align: center;
+}
+
+.footer-cta h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-cta p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.btn-whatsapp-large {
+    display: inline-flex;
+    align-items: center;
+    background: var(--wa-green);
+    color: white;
+    text-decoration: none;
+    padding: 20px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    animation: pulse-shadow 2s infinite;
+}
+
+.btn-whatsapp-large:hover {
+    transform: translateY(-5px);
+    background: #20ba56;
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+}
+
+/* ==========================================================================
+   ANIMACIONES KEYFRAMES CSS PURO
+   ========================================================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scroll-drop {
+    0% { top: -20px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 50px; opacity: 0; }
+}
+
+@keyframes marquee {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes pulse-shadow {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+    100% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); }
+    20% { clip: rect(85px, 9999px, 5px, 0); }
+    40% { clip: rect(73px, 9999px, 29px, 0); }
+    60% { clip: rect(9px, 9999px, 43px, 0); }
+    80% { clip: rect(15px, 9999px, 132px, 0); }
+    100% { clip: rect(44px, 9999px, 98px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(76px, 9999px, 116px, 0); }
+    22% { clip: rect(122px, 9999px, 67px, 0); }
+    44% { clip: rect(109px, 9999px, 54px, 0); }
+    66% { clip: rect(133px, 9999px, 22px, 0); }
+    88% { clip: rect(12px, 9999px, 134px, 0); }
+    100% { clip: rect(95px, 9999px, 45px, 0); }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .nav-links { display: none; } 
+    .hero { padding: 0 5%; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .item-large { grid-column: span 1; height: 300px; }
+    .phil-features { flex-direction: column; gap: 30px; }
+}
